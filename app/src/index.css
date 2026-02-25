@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4.7%;
+    --foreground: 240 5% 96%;
+    --card: 0 0% 6%;
+    --card-foreground: 240 5% 96%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 240 5% 96%;
+    --primary: 78 100% 59%;
+    --primary-foreground: 0 0% 4.7%;
+    --secondary: 252 100% 65%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 78 100% 59%;
+    --accent-foreground: 0 0% 4.7%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 20%;
+    --input: 240 4% 20%;
+    --ring: 78 100% 59%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#0B0B0C] text-[#F4F4F5] antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#B6FF2E] to-[#6B4CFF];
+  }
+  
+  .glow-lime {
+    box-shadow: 0 0 40px rgba(182, 255, 46, 0.3), 0 0 80px rgba(182, 255, 46, 0.1);
+  }
+  
+  .glow-violet {
+    box-shadow: 0 0 40px rgba(107, 76, 255, 0.3), 0 0 80px rgba(107, 76, 255, 0.1);
+  }
+  
+  .card-glass {
+    @apply bg-white/[0.03] border border-white/[0.08] backdrop-blur-sm;
+  }
+  
+  .pill {
+    @apply inline-flex items-center px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300;
+  }
+  
+  .pill-primary {
+    @apply pill bg-[#B6FF2E] text-[#0B0B0C] hover:bg-[#c5ff4d] hover:-translate-y-0.5;
+  }
+  
+  .pill-outline {
+    @apply pill border border-white/20 text-white hover:border-[#B6FF2E] hover:text-[#B6FF2E];
+  }
+  
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(ellipse at center, transparent 0%, transparent 50%, rgba(0,0,0,0.4) 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Selection */
+::selection {
+  background: rgba(182, 255, 46, 0.3);
+  color: #F4F4F5;
+}
